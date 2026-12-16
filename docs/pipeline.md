@@ -17,7 +17,7 @@ The owner reads the request, checks the style guide and its own notes, and asks 
 
 ## 3. Design
 
-For anything visual, the owner produces a mockup at my real screen size before coding. If the work touches a shared area (table look, fleet dialogs, data loading or badges), the owner sends the shared owner a short note and gets back "fits", "use helper X" or "conflicts with Y". This is a check-in, not a sign-off, so it never blocks.
+For anything visual, the owner produces a mockup at my real screen size before coding, usually old and new side by side. Before a design is final, the owner reads how the game itself does it, so the feature works with the game rather than around it. If the work touches a shared area (table look, fleet dialogs, data loading or badges), the owner sends the shared owner a short note and gets back "fits", "use helper X" or "conflicts with Y". This is a check-in, not a sign-off, so it never blocks.
 
 The default is minimal: build the feature asked for, plus only what is needed to use it.
 
@@ -25,17 +25,21 @@ The default is minimal: build the feature asked for, plus only what is needed to
 
 Nothing is coded until I say **build**. Then each owner with an approved design:
 
-1. Codes its items, editing only its own modules.
-2. Runs the syntax check.
-3. Runs the tests related to what it changed. A helper script finds them from the module names and requirement IDs.
-4. Writes or updates a browser test for the new behavior.
-5. Reports "ready" to the coordinator.
+1. Codes its items as a patch against the current source, touching only its own modules.
+2. Writes or updates a browser test for the new behavior. A bug fix needs a test that fails on the released build and passes with the fix.
+3. Gets the data owner's sign-off if the patch adds a game read or saves anything in the browser.
+4. Tries the patch on a copy of the source and runs the tests related to what it changed. A helper script finds them from the module names and requirement IDs.
+5. Reports "ready" to Core.
+
+Core lands every ready patch with a script that applies it exactly or not at all. A patch that no longer fits goes back to its owner.
+
+Bugs the agents find on their own skip the "build" step: once ready, they go into the next release.
 
 ## 5. Push
 
-Nothing is released until I say **push**. The coordinator then runs a checklist: it reads every active thread, sorts built items into "this push" and "later", and waits for anything still being coded so that a release is never partial. It hands the Core agent an exact list.
+Core builds as soon as the ready work is in, and QA reviews the build before I'm asked. Nothing is released until I say **push**. If something is still being coded, the push waits for it, so a release is never partial.
 
-Core is the only agent that builds and publishes. One command does the following, and stops at the first failure:
+Core is the only agent that builds and publishes. The build command does the following, and stops at the first failure:
 
 | Step | What it does |
 |---|---|
@@ -45,16 +49,31 @@ Core is the only agent that builds and publishes. One command does the following
 | Style lint | Fails on new breaks of the style guide that a machine can detect |
 | Safety lint | Fails on a code pattern that once caused a serious bug |
 | Strip comments | Removes every comment from the published copy, then parses it again |
-| Test | Runs all 288 browser tests against the finished build. Any failure deletes the build |
-| Publish | Copies the build to the distribution repository with a version file and release notes |
+| Manifest check | Fails if any test file isn't registered to run |
+| Test | Runs the browser tests the change can affect, or all 619 when shared code changed. Any failure deletes the build |
+| Data-off run | When data code changed, runs the suite again with the data layer switched off, to prove the fallback still works |
 
-Release notes are written for players: short bullets grouped by area, with requirement IDs so any line can be traced back.
+Then a pre-publish gate checks the build before it can go out:
+
+| Check | What it checks |
+|---|---|
+| Tree | The current source builds to exactly this file |
+| Landed | Every change to the source came through the landing script |
+| Owners | Every module has an owner |
+| Checks | Every item has a test, or a stated reason it needs none |
+| Fixes | Every bug fix has a test that fails on the released build |
+| Notes | The release notes name every item once |
+| Unshipped | Unfinished work in the source is absent or switched off |
+| Badges | Every badge clears on the action that resolves it |
+| Daily | The nightly full run is less than a day old |
+
+QA then reviews the build, the gate result and the notes, and writes "Signed off" before Core publishes. Release notes are written for players: short bullets grouped by area, rewritten to read naturally, with requirement IDs so any line can be traced back.
 
 ## 6. Live
 
-Installed copies update themselves from the distribution repository, and the script shows a small bar when a newer version exists. The coordinator tells every thread whose work shipped. Each marks its tracker rows Delivered and tells me in one line.
+Installed copies update themselves from the distribution repository, and the script shows a small bar when a newer version exists. Core tells every owner whose work shipped and gives me a short checklist of what to look at.
 
-A QA agent then opens the live game in read-only mode, confirms the new version is running, and walks a checklist for the pages that changed. It never clicks anything that changes game state. Bugs it finds go to the owner of the affected module as new tracker rows.
+A QA agent then opens the live game in read-only mode, confirms the new version is running, and goes through a checklist for the pages that changed. It never clicks anything that changes game state. Bugs it finds go to the owner of the affected module as new tracker rows. The next release into the same area waits until this check has passed.
 
 ## 7. Review
 
@@ -68,16 +87,16 @@ Nothing from a review changes the code or the process until I approve it.
 
 Each test is a small script that launches a headless browser, serves a mock of one game page, injects the built userscript, and asserts on the result. Most tests also call a shared layout check that fails on overlapping elements, wrapped table rows and misaligned numbers.
 
-Things that kept the suite fast and trustworthy as it grew from about 120 tests to 288:
+What kept the suite fast and reliable as it grew from about 120 tests to 619:
 
-- **Parallel runs on one shared browser.** A full run dropped from about 10 minutes to under 5.
-- **Slowest first.** Tests start in order of their last run time, so one slow test never holds up the end.
-- **A pinned clock.** The run's time zone is chosen so that it is always about noon, after a test failed once near midnight.
-- **Related tests only during development.** Only the release runs the full suite. This was the single biggest cost saving in the project.
-- **Flakiness is tracked.** A failed test gets one serial retry to separate timing from real failures. Every retry is logged with the release, and the test is fixed.
+- Tests run in parallel on one shared browser. A full run dropped from about 10 minutes to under 5.
+- Tests start slowest first, by their last run time, so one slow test never holds up the end.
+- The run's time zone is chosen so that it's always about noon, after a test failed once near midnight.
+- During development, agents run only the related tests. A release runs the tests its change can affect, and the full suite runs when shared code changed and every night. This was the single biggest cost saving in the project.
+- A failed test gets one serial retry to separate timing from real failures. Every retry is logged and sent to the test's owner, and a test that needs a retry three nights running becomes a bug.
 
 ## Safety rules
 
 - Agents have read-only access to the live game. Only I play.
 - A single word from me stops all browser activity by every agent at once, for moments when the game needs my full attention.
-- The live script is never overwritten in place. A rollback is the old code published under a new, higher version.
+- The live script is never overwritten in place. A rollback is the old code published under a new, higher version, and QA checks the restored build like any other.
