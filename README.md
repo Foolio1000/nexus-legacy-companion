@@ -28,7 +28,7 @@ Since the first version of this write-up on November 15:
 
 ## What the script does
 
-Nexus Legacy is a browser game about running a space empire: planets, moons, fleets, research, trade and combat. A mid-game account means dozens of timers and hundreds of small decisions a day, spread over many screens.
+Nexus Legacy is a browser game 4x space strategy game.
 
 The script runs inside the game page and extends the game's own interface rather than replacing it. It adds tables, buttons, badges and dialogs in the game's own look, and each feature can be switched on or off.
 
