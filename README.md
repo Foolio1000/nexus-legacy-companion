@@ -18,13 +18,13 @@ This repository describes the product and how it was built. The source code live
 
 Since the first version of this write-up on November 15:
 
-| | Nov 15 | Dec 16 | Added |
-|---|---|---|---|
-| Releases of the unified script | 127 | 250 | 123 |
-| Requirements delivered | about 960 | about 1,720 | about 760 |
-| Lines of source | about 34,000 | about 47,000 | about 13,000 |
-| Modules | 110 | 138 | 28 |
-| Browser tests | 288 | 621 | 333 |
+| | Nov 15 | Dec 16 |
+|---|---|---|
+| Releases of the unified script | 127 | 250 |
+| Requirements delivered | about 960 | about 1,720 |
+| Lines of source | about 34,000 | about 47,000 |
+| Modules | 110 | 138 |
+| Browser tests | 288 | 621 |
 
 ## What the script does
 
