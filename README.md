@@ -8,7 +8,7 @@ This repository describes the product and how it was built. The source code live
 
 | | |
 |---|---|
-| Timeline | About ten weeks, starting at version 0.1 in early October 2026: small single-purpose scripts first, then one unified script from v0.5 on October 25 |
+| Timeline | About ten weeks, starting at version 0.1 in early October 2026, with development ongoing. |
 | Releases | 250 versions of the unified script in 53 days (Oct 25 to Dec 16, 2026) |
 | Delivered requirements | About 1,720, each with an ID that follows it from idea to release note |
 | Source | About 47,000 lines of JavaScript in 138 modules, built into one userscript |
