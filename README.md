@@ -9,7 +9,7 @@ This repository describes the product and how it was built. The source code live
 | | |
 |---|---|
 | Timeline | About ten weeks, starting at version 0.1 in early October 2026: small single-purpose scripts first, then one unified script from v0.5 on October 25 |
-| Releases | 247 versions of the unified script in 53 days (Oct 25 to Dec 16, 2026) |
+| Releases | 250 versions of the unified script in 53 days (Oct 25 to Dec 16, 2026) |
 | Delivered requirements | About 1,720, each with an ID that follows it from idea to release note |
 | Source | About 47,000 lines of JavaScript in 138 modules, built into one userscript |
 | Automated tests | 621 browser tests, plus a second full run with the data layer switched off, before a release can be published |
@@ -20,7 +20,7 @@ Since the first version of this write-up on November 15:
 
 | | Nov 15 | Dec 16 | Added |
 |---|---|---|---|
-| Releases of the unified script | 127 | 247 | 120 |
+| Releases of the unified script | 127 | 250 | 123 |
 | Requirements delivered | about 960 | about 1,720 | about 760 |
 | Lines of source | about 34,000 | about 47,000 | about 13,000 |
 | Modules | 110 | 138 | 28 |
@@ -120,7 +120,7 @@ The full list, with what each one does and why: [the routines](docs/routines.md)
 
 ## Release history
 
-[Release highlights](RELEASES.md) summarizes the project by milestone, from version 0.1 through 247 versions of the unified script.
+[Release highlights](RELEASES.md) summarizes the project by milestone, from version 0.1 through 250 versions of the unified script.
 
 ## Notes
 

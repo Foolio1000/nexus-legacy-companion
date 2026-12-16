@@ -1,6 +1,6 @@
 # Release highlights
 
-The project began at version 0.1 in early October 2026, about ten weeks before this page was last updated. It started as a handful of small scripts and was rebuilt as one unified script, version 0.5, on October 25. That script shipped 247 versions by December 16. This page summarizes the work by milestone. The full notes are written for players and list every change with its requirement ID.
+The project began at version 0.1 in early October 2026, about ten weeks before this page was last updated. It started as a handful of small scripts and was rebuilt as one unified script, version 0.5, on October 25. That script shipped 250 versions by December 16. This page summarizes the work by milestone. The full notes are written for players and list every change with its requirement ID.
 
 ## The first scripts (v0.1 to v0.4)
 
@@ -64,7 +64,7 @@ The detailed release notes begin with v0.5, so this phase is only outlined here.
 
 ## Shared foundations (v0.5.127 to v0.5.183)
 
-*Nov 16 to Nov 29*
+*Nov 15 to Nov 29*
 
 - One table renderer (v0.5.134 to v0.5.135): every table in the script moved onto a shared renderer, with a lint that fails the build on a table that doesn't use it. Tables with thousands of rows draw only what's on screen.
 - Standards for buttons, colours, times, planet links and section spacing, each written into the style guide and checked by tests.
@@ -83,7 +83,7 @@ The detailed release notes begin with v0.5, so this phase is only outlined here.
 - Owners stopped editing the source directly (v0.5.214). They hand Core a patch, and a landing script applies it exactly or sends it back.
 - PVP attack and raid dialogs, a Fire Sale box on every attack banner, and a Fleet Slots strip in every fleet dialog.
 
-## Game updates and polish (v0.5.216 to v0.5.246)
+## Game updates and polish (v0.5.217 to v0.5.249)
 
 *Dec 8 to Dec 16*
 
@@ -100,7 +100,7 @@ The detailed release notes begin with v0.5, so this phase is only outlined here.
 
 | | |
 |---|---|
-| Unified script versions | 247 in 53 days |
+| Unified script versions | 250 in 53 days |
 | Requirements delivered | About 1,720 |
 | Busiest release | 49 requirements (v0.5.101) |
 | Tests on Nov 6 | About 120 |
