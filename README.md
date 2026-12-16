@@ -9,11 +9,22 @@ This repository describes the product and how it was built. The source code live
 | | |
 |---|---|
 | Timeline | About ten weeks, starting at version 0.1 in early October 2026: small single-purpose scripts first, then one unified script from v0.5 on October 25 |
-| Releases | 246 versions of the unified script in 53 days (Oct 25 to Dec 16, 2026) |
-| Delivered requirements | About 1,100, each with an ID that follows it from idea to release note |
-| Source | About 47,000 lines of JavaScript in 137 modules, built into one userscript |
-| Automated tests | 619 browser tests, plus a second full run with the data layer switched off, before a release can be published |
+| Releases | 247 versions of the unified script in 53 days (Oct 25 to Dec 16, 2026) |
+| Delivered requirements | About 1,720, each with an ID that follows it from idea to release note |
+| Source | About 47,000 lines of JavaScript in 138 modules, built into one userscript |
+| Automated tests | 621 browser tests, plus a second full run with the data layer switched off, before a release can be published |
 | Team | One person as product owner, about 25 AI agents with standing roles |
+| Routines | About 30 scheduled jobs that test, review and maintain the project on their own |
+
+Since the first version of this write-up on November 15:
+
+| | Nov 15 | Dec 16 | Added |
+|---|---|---|---|
+| Releases of the unified script | 127 | 247 | 120 |
+| Requirements delivered | about 960 | about 1,720 | about 760 |
+| Lines of source | about 34,000 | about 47,000 | about 13,000 |
+| Modules | 110 | 138 | 28 |
+| Browser tests | 288 | 621 | 333 |
 
 ## What the script does
 
@@ -67,7 +78,7 @@ Each feature area is its own numbered module. A build script joins them in order
 
 All game data goes through one data layer. It listens to the data the game page already loads and shares it between features, so most features make no requests of their own. Each dataset has one entry that says where it comes from and how fresh it must be, and everything the script saves in the browser is listed in one storage registry. A data owner signs off every new read or saved key before it is built.
 
-Each of the 619 tests loads the built script into a headless browser against a mock of the game page, at the screen size I actually play at, and checks behavior and layout. A style check fails the build on overlapping elements, misaligned numbers or rows that wrap. Lint passes enforce rules that came out of real bugs. If any test fails, the build is deleted.
+Each of the 621 tests loads the built script into a headless browser against a mock of the game page, at the screen size I actually play at, and checks behavior and layout. A style check fails the build on overlapping elements, misaligned numbers or rows that wrap. Lint passes enforce rules that came out of real bugs. If any test fails, the build is deleted.
 
 A release is still one command, but it only runs after a pre-publish gate passes and a QA agent signs off. Installed copies update themselves.
 
@@ -90,6 +101,12 @@ I didn't design the working model that lets about 25 of them share one codebase.
 
 More detail: [the working model](docs/working-model.md).
 
+## The routines
+
+About thirty scheduled jobs run without me asking. A full test run and a run with the data layer switched off happen every night against the live release, and a QA agent checks every release in the live game. Each owner reviews what shipped in its area on a fixed weekly or fortnightly slot, and a retrospective looks across the whole project every Monday. A weekly rollover restarts each role with a clean context. Memory is checked, mirrored and compared against its originals every night. A monitor checks every morning that each job ran and succeeded, and a watchdog checks the monitor. Reviews and audits only recommend: nothing they find changes the code or the process until I approve it.
+
+The full list, with what each one does and why: [the routines](docs/routines.md).
+
 ## What I learned
 
 - Early on, a new agent was opened for each task, and their work overlapped on shared files. Giving every module exactly one standing owner removed most of the rework.
@@ -103,7 +120,7 @@ More detail: [the working model](docs/working-model.md).
 
 ## Release history
 
-[Release highlights](RELEASES.md) summarizes the project by milestone, from version 0.1 through 246 versions of the unified script.
+[Release highlights](RELEASES.md) summarizes the project by milestone, from version 0.1 through 247 versions of the unified script.
 
 ## Notes
 

@@ -1,6 +1,6 @@
 # Release highlights
 
-The project began at version 0.1 in early October 2026, about ten weeks before this page was last updated. It started as a handful of small scripts and was rebuilt as one unified script, version 0.5, on October 25. That script shipped 246 versions by December 16. This page summarizes the work by milestone. The full notes are written for players and list every change with its requirement ID.
+The project began at version 0.1 in early October 2026, about ten weeks before this page was last updated. It started as a handful of small scripts and was rebuilt as one unified script, version 0.5, on October 25. That script shipped 247 versions by December 16. This page summarizes the work by milestone. The full notes are written for players and list every change with its requirement ID.
 
 ## The first scripts (v0.1 to v0.4)
 
@@ -83,7 +83,7 @@ The detailed release notes begin with v0.5, so this phase is only outlined here.
 - Owners stopped editing the source directly (v0.5.214). They hand Core a patch, and a landing script applies it exactly or sends it back.
 - PVP attack and raid dialogs, a Fire Sale box on every attack banner, and a Fleet Slots strip in every fleet dialog.
 
-## Game updates and polish (v0.5.216 to v0.5.245)
+## Game updates and polish (v0.5.216 to v0.5.246)
 
 *Dec 8 to Dec 16*
 
@@ -94,14 +94,15 @@ The detailed release notes begin with v0.5, so this phase is only outlined here.
 - Bugs the agents find themselves now ship without waiting for me (v0.5.241). The first release under that rule carried 20 of them.
 - A game build bubble shows when the game itself has updated, so a change in behavior can be traced to the game or the script.
 - An "Ask for help" bar under the active building and research sends alliance help requests in one click.
+- Dig sites got a fleet template per entrance type, and the game's own Send dig button now opens our dig dialog with it.
 
 ## By the numbers
 
 | | |
 |---|---|
-| Unified script versions | 246 in 53 days |
-| Requirements delivered | About 1,100 |
+| Unified script versions | 247 in 53 days |
+| Requirements delivered | About 1,720 |
 | Busiest release | 49 requirements (v0.5.101) |
 | Tests on Nov 6 | About 120 |
 | Tests on Nov 15 | 288 |
-| Tests on Dec 16 | 619 |
+| Tests on Dec 16 | 621 |

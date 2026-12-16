@@ -50,7 +50,7 @@ Core is the only agent that builds and publishes. The build command does the fol
 | Safety lint | Fails on a code pattern that once caused a serious bug |
 | Strip comments | Removes every comment from the published copy, then parses it again |
 | Manifest check | Fails if any test file isn't registered to run |
-| Test | Runs the browser tests the change can affect, or all 619 when shared code changed. Any failure deletes the build |
+| Test | Runs the browser tests the change can affect, or all 621 when shared code changed. Any failure deletes the build |
 | Data-off run | When data code changed, runs the suite again with the data layer switched off, to prove the fallback still works |
 
 Then a pre-publish gate checks the build before it can go out:
@@ -87,7 +87,7 @@ Nothing from a review changes the code or the process until I approve it.
 
 Each test is a small script that launches a headless browser, serves a mock of one game page, injects the built userscript, and asserts on the result. Most tests also call a shared layout check that fails on overlapping elements, wrapped table rows and misaligned numbers.
 
-What kept the suite fast and reliable as it grew from about 120 tests to 619:
+What kept the suite fast and reliable as it grew from about 120 tests to 621:
 
 - Tests run in parallel on one shared browser. A full run dropped from about 10 minutes to under 5.
 - Tests start slowest first, by their last run time, so one slow test never holds up the end.
