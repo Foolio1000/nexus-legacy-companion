@@ -1,12 +1,12 @@
 # The routines
 
-The project runs on a set of scheduled jobs as well as on requests. About thirty of them run on their own, at fixed times, and like the rest of the working model, they were added one at a time as the project needed them. This page lists what they do and why. All times are Pacific.
+The project runs on a set of scheduled jobs as well as on requests. Twenty-eight of them run on their own, at fixed times, and like the rest of the working model, they were added one at a time as the project needed them. This page lists what they do and why. All times are Pacific.
 
 The routines fall into two groups. The first keeps the product safe to ship. The second keeps the AI team itself running and healthy.
 
 # Product (NL Companion)
 
-Shipping the script safely: nightly full and data-off test runs, a live check after every release, flaky-test tracking, owner code reviews driven by refactor signals, and a daily sync of game data.
+20 scheduled jobs. Shipping the script safely: nightly full and data-off test runs, a live check after every release, flaky-test tracking, owner code reviews driven by refactor signals, and a daily sync of game data.
 
 ## Keeping the code safe
 
@@ -35,7 +35,7 @@ Reviews only recommend. Every finding goes into the tracker as an idea, and noth
 
 # Framework (how the AI team runs)
 
-Running a team of agents that maintains itself: a weekly retrospective and summary, a rollover that restarts roles with a clean context, nightly memory checks, mirroring and drift checks, and monitors that watch the routines themselves.
+8 scheduled jobs. Running a team of agents that maintains itself: a weekly retrospective and summary, a rollover that restarts roles with a clean context, nightly memory checks, mirroring and drift checks, and monitors that watch the routines themselves.
 
 ## Weekly retrospective and summary
 

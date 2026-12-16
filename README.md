@@ -14,7 +14,7 @@ This repository describes the product and how it was built. The source code live
 | Source | About 47,000 lines of JavaScript in 138 modules, built into one userscript |
 | Automated tests | 621 browser tests, plus a second full run with the data layer switched off, before a release can be published |
 | Team | One person as product owner, about 25 AI agents with standing roles |
-| Routines | About 30 scheduled jobs that run on their own. Product: nightly test runs, live checks, flaky-test tracking, code reviews and game-data sync. Framework: retrospectives, rollover, memory health, mirror and drift checks, and monitors that watch the routines |
+| Routines | 28 scheduled jobs that run on their own. Product (20): nightly test runs, live checks, flaky-test tracking, code reviews and game-data sync. Framework (8): retrospectives, rollover, memory health, mirror and drift checks, and monitors that watch the routines |
 
 Since the first version of this write-up on November 15:
 
@@ -28,7 +28,7 @@ Since the first version of this write-up on November 15:
 
 ## What the script does
 
-Nexus Legacy is a browser game 4x space strategy game.
+Nexus Legacy is a browser-based 4X space strategy game.
 
 The script runs inside the game page and extends the game's own interface rather than replacing it. It adds tables, buttons, badges and dialogs in the game's own look, and each feature can be switched on or off.
 
@@ -103,7 +103,7 @@ More detail: [the working model](docs/working-model.md).
 
 ## The routines
 
-About thirty scheduled jobs run without me asking. They fall into two groups: one keeps the product safe to ship, the other keeps the AI team running and healthy.
+Twenty-eight scheduled jobs run without me asking. They fall into two groups: 20 keep the product safe to ship, and 8 keep the AI team running and healthy.
 
 **Product (NL Companion).** A full test run and a run with the data layer switched off happen every night against the live release, and a QA agent checks every release in the live game. Tests that needed a retry are logged and sent to their owners. Each owner reviews what shipped in its area on a fixed weekly or fortnightly slot, and game data is synced every day.
 
