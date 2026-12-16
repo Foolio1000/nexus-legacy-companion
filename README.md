@@ -14,7 +14,7 @@ This repository describes the product and how it was built. The source code live
 | Source | About 47,000 lines of JavaScript in 138 modules, built into one userscript |
 | Automated tests | 621 browser tests, plus a second full run with the data layer switched off, before a release can be published |
 | Team | One person as product owner, about 25 AI agents with standing roles |
-| Routines | About 30 scheduled jobs that test, review and maintain the project on their own |
+| Routines | About 30 scheduled jobs that run on their own. Product: nightly test runs, live checks, flaky-test tracking, code reviews and game-data sync. Framework: retrospectives, rollover, memory health, mirror and drift checks, and monitors that watch the routines |
 
 Since the first version of this write-up on November 15:
 
@@ -103,7 +103,13 @@ More detail: [the working model](docs/working-model.md).
 
 ## The routines
 
-About thirty scheduled jobs run without me asking. A full test run and a run with the data layer switched off happen every night against the live release, and a QA agent checks every release in the live game. Each owner reviews what shipped in its area on a fixed weekly or fortnightly slot, and a retrospective looks across the whole project every Monday. A weekly rollover restarts each role with a clean context. Memory is checked, mirrored and compared against its originals every night. A monitor checks every morning that each job ran and succeeded, and a watchdog checks the monitor. Reviews and audits only recommend: nothing they find changes the code or the process until I approve it.
+About thirty scheduled jobs run without me asking. They fall into two groups: one keeps the product safe to ship, the other keeps the AI team running and healthy.
+
+**Product (NL Companion).** A full test run and a run with the data layer switched off happen every night against the live release, and a QA agent checks every release in the live game. Tests that needed a retry are logged and sent to their owners. Each owner reviews what shipped in its area on a fixed weekly or fortnightly slot, and game data is synced every day.
+
+**Framework (how the AI team runs).** A retrospective looks across the whole project every Monday, and a summary of the week's findings reaches me on Friday. A weekly rollover restarts each role with a clean context. Memory is checked, mirrored and compared against its originals every night. A monitor checks every morning that each job ran and succeeded, and a watchdog checks the monitor.
+
+Reviews and audits only recommend: nothing they find changes the code or the process until I approve it.
 
 The full list, with what each one does and why: [the routines](docs/routines.md).
 
